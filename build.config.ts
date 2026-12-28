@@ -3,7 +3,7 @@ import fs from 'fs/promises'
 import {defineBuildConfig} from 'unbuild'
 
 export default defineBuildConfig({
-  entries: ['./src/index'],
+  entries: ['./src/index', './src/stringify'],
   rollup: {
     emitCJS: true,
     inlineDependencies: true,
