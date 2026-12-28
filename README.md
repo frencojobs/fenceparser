@@ -63,6 +63,20 @@ const lang = tokens.shift() // ts
 const meta = parse(tokens) // { highlight: {'1-3': true, '5': true} }
 ```
 
+To edit the metadata, parse it and serialize the remaining attributes:
+
+```js
+import parse from 'fenceparser'
+import {stringify} from 'fenceparser/stringify'
+
+const attributes = parse('draft title="Hello" {1-3}')
+delete attributes.draft
+stringify(attributes) // 'title="Hello" {1-3}'
+```
+
+`stringify` normalizes spacing and quoting. Strings containing both quote
+styles cannot be represented by the lexer and will throw a `FenceparserError`.
+
 ## Syntax
 
 The syntax grammar is loosely based on techniques used by various syntax-highlighters. Rules are such that

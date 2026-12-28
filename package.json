@@ -9,6 +9,11 @@
   "license": "MIT",
   "author": "Frenco <hey@frenco.dev>",
   "exports": {
+    "./stringify": {
+      "types": "./dist/stringify.d.ts",
+      "require": "./dist/stringify.cjs",
+      "import": "./dist/stringify.mjs"
+    },
     ".": {
       "require": "./dist/index.cjs",
       "import": "./dist/index.mjs",
